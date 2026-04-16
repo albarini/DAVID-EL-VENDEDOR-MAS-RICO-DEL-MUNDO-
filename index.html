@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Vendedor Más Grande del Mundo — Og Mandino</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8A6E2F;
+    --cream: #F5EDD6;
+    --ink: #0D0B08;
+    --ink-mid: #1C1812;
+    --ink-soft: #2E2A22;
+    --parchment: #EDE0C0;
+    --red-seal: #8B1A1A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--ink);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === BACKGROUND TEXTURE === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* === HERO === */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 40px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-author {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    color: var(--cream);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: rgba(245,237,214,0.55);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .ornament {
+    display: block;
+    text-align: center;
+    color: var(--gold-dim);
+    font-size: 22px;
+    letter-spacing: 12px;
+    margin: 28px auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  /* === SINOPSIS === */
+  .sinopsis {
+    max-width: 760px;
+    margin: 60px auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1s forwards;
+  }
+
+  .sinopsis-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .sinopsis p {
+    font-size: 19px;
+    line-height: 1.85;
+    color: rgba(245,237,214,0.8);
+    font-weight: 300;
+  }
+
+  .sinopsis p strong {
+    color: var(--cream);
+    font-weight: 600;
+  }
+
+  /* === SECTION TITLE === */
+  .section-header {
+    text-align: center;
+    padding: 60px 40px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-header p {
+    font-size: 15px;
+    color: rgba(245,237,214,0.4);
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+
+  /* === DIVIDER === */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 400px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+  .divider span { color: var(--gold); font-size: 18px; }
+
+  /* === GRID === */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* === CARD === */
+  .card {
+    background: var(--ink-mid);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 36px 32px 40px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  .card:nth-child(1)  { animation-delay: 0.1s; }
+  .card:nth-child(2)  { animation-delay: 0.15s; }
+  .card:nth-child(3)  { animation-delay: 0.2s; }
+  .card:nth-child(4)  { animation-delay: 0.25s; }
+  .card:nth-child(5)  { animation-delay: 0.3s; }
+  .card:nth-child(6)  { animation-delay: 0.35s; }
+  .card:nth-child(7)  { animation-delay: 0.4s; }
+  .card:nth-child(8)  { animation-delay: 0.45s; }
+  .card:nth-child(9)  { animation-delay: 0.5s; }
+  .card:nth-child(10) { animation-delay: 0.55s; }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.05);
+  }
+
+  .card:hover::before { opacity: 1; }
+  .card:hover::after { transform: scaleX(1); }
+
+  .card-number {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .card-mantra {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gold-light);
+    background: rgba(201,168,76,0.08);
+    border-left: 2px solid var(--gold);
+    padding: 10px 16px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .card-body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,237,214,0.65);
+    font-weight: 300;
+  }
+
+  /* === EXPANDED PANEL === */
+  .card-expanded {
+    display: none;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .card.open .card-expanded { display: block; }
+
+  .card-expanded h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .card-expanded ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .card-expanded ul li {
+    font-size: 15px;
+    color: rgba(245,237,214,0.7);
+    padding: 6px 0 6px 20px;
+    position: relative;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(201,168,76,0.07);
+  }
+
+  .card-expanded ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-size: 8px;
+    top: 10px;
+  }
+
+  .card-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    cursor: pointer;
+    background: none;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 8px 18px;
+    transition: all 0.3s ease;
+  }
+
+  .card-toggle:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .card-toggle .arrow {
+    transition: transform 0.3s ease;
+    display: inline-block;
+  }
+
+  .card.open .card-toggle .arrow { transform: rotate(180deg); }
+
+  /* === FOOTER === */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: rgba(245,237,214,0.25);
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+
+  /* === ANIMATIONS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; padding: 0 12px 60px; }
+    .card { padding: 28px 22px 32px; }
+    .hero { padding: 60px 24px 48px; }
+    .sinopsis { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-author">Og Mandino</p>
+  <h1 class="hero-title">El Vendedor <span>Más Grande</span><br>del Mundo</h1>
+  <p class="hero-sub">Guía de estudio — Los Diez Pergaminos</p>
+  <span class="ornament">✦ ✦ ✦</span>
+</header>
+
+<!-- SINOPSIS -->
+<section class="sinopsis">
+  <p class="sinopsis-label">Sinopsis del libro</p>
+  <p>
+    <strong>El Vendedor Más Grande del Mundo</strong> es una novela filosófica escrita por Og Mandino, publicada en 1968. Narra la historia de <strong>Hafid</strong>, un joven camellero pobre que, gracias a diez pergaminos de sabiduría antigua, se convierte en el vendedor más grande de todos los tiempos.
+    El corazón del libro son esos diez pergaminos, cada uno con un principio de vida que debe leerse durante <strong>30 días consecutivos, tres veces al día</strong>, hasta que sus palabras pasen de la mente consciente a la subconsciente y se vuelvan hábitos permanentes.
+  </p>
+</section>
+
+<!-- SECTION TITLE -->
+<div class="section-header">
+  <h2>Los Diez Pergaminos</h2>
+  <p>Haz clic en cada pergamino para ver el análisis completo</p>
+</div>
+<div class="divider"><span>✦</span></div>
+
+<!-- GRID DE PERGAMINOS -->
+<main class="grid">
+
+  <!-- 1 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino I</p>
+    <h2 class="card-title">Forma buenos hábitos</h2>
+    <div class="card-mantra">"Hoy comienzo una nueva vida."</div>
+    <p class="card-body">El primer pergamino es la clave que abre todos los demás. Establece el método de estudio: leer cada pergamino durante 30 días seguidos, tres veces al día. El objetivo es que las palabras pasen de la mente consciente a la subconsciente y se conviertan en hábitos automáticos.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>Los hábitos son los esclavos del éxito: los buenos hábitos te construyen, los malos te destruyen.</li>
+        <li>La repetición de 30 días es la clave: cada pergamino debe leerse durante un mes completo antes de avanzar al siguiente.</li>
+        <li>El ser humano es un animal de costumbres; usar eso a tu favor es el primer secreto de la grandeza.</li>
+        <li>No basta con leer; hay que sentir las palabras, visualizarlas y permitir que entren al subconsciente.</li>
+        <li>Sustituir malos hábitos por buenos requiere constancia consciente, no fuerza de voluntad esporádica.</li>
+        <li>Toda nueva vida comienza con una nueva decisión, tomada hoy, no mañana.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino II</p>
+    <h2 class="card-title">Saluda el día con amor</h2>
+    <div class="card-mantra">"Saludaré este día con amor en mi corazón."</div>
+    <p class="card-body">El amor es presentado como el arma más poderosa del vendedor. No importa cuántos argumentos tengas o qué tan buena sea tu mercancía: sin amor en el corazón, las puertas permanecen cerradas.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>Amar a cada persona que encuentres convierte el rechazo en una experiencia neutral.</li>
+        <li>El amor no es un sentimiento pasivo; es una acción diaria, una decisión consciente cada mañana.</li>
+        <li>El amor al cliente hace que sientan confianza antes de que digas una sola palabra.</li>
+        <li>Amar al rival transforma la competencia en motivación sin resentimiento.</li>
+        <li>El amor como herramienta profesional no es ingenuidad; es la estrategia más eficaz de conexión humana.</li>
+        <li>Quien saluda el día con amor no permite que el miedo, la amargura o la envidia lo detengan.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino III</p>
+    <h2 class="card-title">Persiste hasta el éxito</h2>
+    <div class="card-mantra">"Persistiré hasta alcanzar el éxito."</div>
+    <p class="card-body">La persistencia es presentada como la cualidad que separa el éxito del fracaso. El éxito casi nunca llega en los primeros intentos; se acumula golpe a golpe, como el hacha que eventualmente derriba el roble más grande.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>La persistencia es la diferencia entre el que triunfa y el que abandona a un paso de la meta.</li>
+        <li>Cada "no" recibido es un paso más cerca del "sí"; estadísticamente, la persistencia garantiza resultados.</li>
+        <li>Las emociones cambian; los actos constantes no deben depender del estado de ánimo del momento.</li>
+        <li>La naturaleza recompensa al que sigue: el agua persistente horada la roca más dura.</li>
+        <li>Persistir no es obstinación ciega; es ajustar la estrategia sin jamás abandonar el objetivo.</li>
+        <li>Los grandes vendedores y líderes no tienen más talento; tienen más intentos.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino IV</p>
+    <h2 class="card-title">Eres el milagro más grande</h2>
+    <div class="card-mantra">"Soy el milagro más grande de la naturaleza."</div>
+    <p class="card-body">Este pergamino trabaja la autoestima y la identidad. Nadie en la historia ha tenido exactamente tus pensamientos, tu voz, tu forma de vender. Esa singularidad es un activo, no una rareza que esconder.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>Tu unicidad biológica, mental y espiritual es literalmente irrepetible en la historia del universo.</li>
+        <li>Compararte con otros es desperdiciar el milagro que eres; el único estándar válido eres tú mismo.</li>
+        <li>La autoestima no viene de los resultados externos; viene del reconocimiento interno de tu valor inherente.</li>
+        <li>Reconocerte como un milagro no es arrogancia; es el punto de partida de toda grandeza.</li>
+        <li>Las capacidades humanas son infinitamente superiores a las que normalmente se usan; este pergamino invita a explorarlas.</li>
+        <li>Tratar a los demás como milagros es la consecuencia lógica de tratarte a ti mismo como uno.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino V</p>
+    <h2 class="card-title">Vive hoy como si fuera el último</h2>
+    <div class="card-mantra">"Viviré este día como si fuese el último de mi vida."</div>
+    <p class="card-body">Un llamado urgente a vivir con plenitud el presente. El ayer no puede cambiarse y el mañana es incierto; solo el hoy existe realmente. Malgastar el tiempo es destruir la propia vida.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>El presente es el único tiempo donde se puede actuar; el pasado y el futuro son ilusiones mentales.</li>
+        <li>Vivir con urgencia no significa apresurarse; significa dar tu mejor versión en cada momento.</li>
+        <li>La postergación es el mayor ladrón de vida; "mañana lo hago" es una frase que mata sueños.</li>
+        <li>Cada día tiene valor propio, independiente del ayer o del mañana; tratarlo así cambia la calidad de vida.</li>
+        <li>La gratitud diaria nace de reconocer que este día es un regalo no garantizado.</li>
+        <li>El vendedor que trata cada visita como si fuera la última da lo mejor de sí en cada interacción.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino VI</p>
+    <h2 class="card-title">Sé dueño de tus emociones</h2>
+    <div class="card-mantra">"Hoy seré dueño de mis emociones."</div>
+    <p class="card-body">Las emociones fluctúan naturalmente como las mareas. El secreto del vendedor exitoso es aprender a controlarlas en lugar de ser controlado por ellas. Las emociones del vendedor afectan directamente al cliente.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>Las emociones son herramientas, no amos; tú decides cuál usar en cada momento.</li>
+        <li>El vendedor que depende de su estado de ánimo para actuar nunca será consistente.</li>
+        <li>Si estás triste, actúa como alguien alegre; si tienes miedo, actúa como alguien valiente: la acción moldea la emoción.</li>
+        <li>Las emociones negativas son señales, no órdenes; reconócelas sin obedecerlas ciegamente.</li>
+        <li>Un cliente percibe la energía del vendedor antes de escuchar sus palabras; controla lo que proyectas.</li>
+        <li>El autocontrol emocional es un músculo que se entrena con práctica diaria y conciencia constante.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino VII</p>
+    <h2 class="card-title">Ríete del mundo</h2>
+    <div class="card-mantra">"Me reiré del mundo."</div>
+    <p class="card-body">Solo el ser humano tiene el don de la risa. Usarla como herramienta de equilibrio, tanto en el fracaso como en el éxito, impide que los extremos nos destruyan. La risa reduce todo a su justa medida.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>La risa es el antídoto más poderoso contra la desesperación; nadie puede rendirse mientras ríe.</li>
+        <li>Tomarse demasiado en serio es el origen de la rigidez y del miedo al fracaso.</li>
+        <li>Reírse de uno mismo en los tropiezos convierte cada error en una lección sin resentimiento.</li>
+        <li>La risa en el éxito previene la arrogancia; en el fracaso, previene la depresión.</li>
+        <li>Un vendedor con sentido del humor conecta mejor con las personas y genera un ambiente de confianza.</li>
+        <li>La ligereza no es frivolidad; es la sabiduría de saber que nada es tan grave ni tan glorioso como parece.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 8 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino VIII</p>
+    <h2 class="card-title">Multiplica tu valor</h2>
+    <div class="card-mantra">"Hoy multiplicaré mi valor en un ciento por ciento."</div>
+    <p class="card-body">Una hoja de morera se convierte en seda; la arcilla en castillo; la lana en manto de rey. El ser humano también puede multiplicar su valor mediante metas claras, esfuerzo constante y la decisión de superar cada día al día anterior.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>Multiplicar el valor no es una opción; es una obligación hacia el potencial que ya tienes dentro.</li>
+        <li>Superar el ayer, aunque sea en un 1%, genera un crecimiento compuesto extraordinario con el tiempo.</li>
+        <li>El valor se multiplica con conocimiento, habilidad, actitud y esfuerzo sostenido, no con golpes de suerte.</li>
+        <li>Las metas escritas y específicas son el mapa; sin ellas, la energía se dispersa y no hay crecimiento real.</li>
+        <li>Comparar tu versión de hoy con tu versión de ayer es el único indicador de progreso válido.</li>
+        <li>El vendedor que crece en valor personal, crece en resultados profesionales de manera inevitable.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 9 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino IX</p>
+    <h2 class="card-title">Actúa ahora mismo</h2>
+    <div class="card-mantra">"Procederé ahora mismo."</div>
+    <p class="card-body">Los sueños, los planes y las metas no valen nada sin acción. Solo la acción enciende el potencial y produce resultados reales. La postergación —hija del miedo— es el mayor enemigo del éxito.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>La acción imperfecta hoy supera siempre al plan perfecto que nunca se ejecuta.</li>
+        <li>"Ahora mismo" es la frase más poderosa del vocabulario del éxito; no existe el momento ideal.</li>
+        <li>El miedo desaparece con el movimiento; la inacción lo alimenta y lo hace crecer.</li>
+        <li>Cada acción tomada, aunque pequeña, genera impulso que facilita la siguiente acción.</li>
+        <li>Los grandes resultados son la suma de muchas acciones inmediatas tomadas a lo largo del tiempo.</li>
+        <li>La procrastinación es una forma disfrazada de miedo al fracaso o al éxito; reconocerla es el primer paso para vencerla.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 10 -->
+  <article class="card" onclick="toggleCard(this)">
+    <p class="card-number">Pergamino X</p>
+    <h2 class="card-title">Ora pidiendo guía</h2>
+    <div class="card-mantra">"Guíame, Dios."</div>
+    <p class="card-body">El décimo pergamino reconoce los límites humanos y la necesidad de una fuerza superior. No se trata de pedir riqueza o éxito material, sino de solicitar orientación para poder alcanzarlos por el propio esfuerzo.</p>
+    <button class="card-toggle">Ver análisis completo <span class="arrow">▾</span></button>
+    <div class="card-expanded">
+      <h4>Puntos clave para estudiar</h4>
+      <ul>
+        <li>La humildad espiritual no contradice la ambición; la potencia, porque pone el ego en su lugar correcto.</li>
+        <li>Reconocer que no tenemos todas las respuestas nos abre a recibir ayuda, inspiración y guía inesperada.</li>
+        <li>La oración no es un sustituto del trabajo; es el complemento que da dirección al esfuerzo.</li>
+        <li>La fe —en cualquier forma— proporciona la fortaleza mental necesaria para persistir en la adversidad.</li>
+        <li>Pedir guía es diferente a pedir que todo sea fácil; implica responsabilidad personal sobre el camino.</li>
+        <li>El décimo pergamino corona los nueve anteriores: la grandeza humana unida a la humildad espiritual es invencible.</li>
+      </ul>
+    </div>
+  </article>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Og Mandino · El Vendedor Más Grande del Mundo · Publicado en 1968</p>
+</footer>
+
+<script>
+  function toggleCard(card) {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
